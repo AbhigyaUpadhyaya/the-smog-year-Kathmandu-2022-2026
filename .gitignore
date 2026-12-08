@@ -23,3 +23,5 @@ __pycache__/
 *.pyc
 phase10_charts.py
 references.txt
+ktmaqi.csv
+ktmpm2.5.csv

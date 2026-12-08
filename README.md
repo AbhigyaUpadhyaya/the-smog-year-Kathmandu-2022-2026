@@ -21,8 +21,8 @@ An end-to-end, reproducible data science investigation of $\text{PM}_{2.5}$ air 
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/kathmandu-smog-analysis.git
-cd kathmandu-smog-analysis
+git clone https://github.com/AbhigyaUpadhyaya/the-smog-year-Kathmandu-2022-2026.git
+cd the-smog-year-Kathmandu-2022-2026
 ```
 
 ### 2. Create a Virtual Environment & Install Dependencies
@@ -33,13 +33,11 @@ pip install -r requirements.txt
 ```
 
 ### 3. Configure Your Environment Variables (`.env`)
-Copy `.env.example` to `.env` and insert your free OpenAQ v3 key from [explore.openaq.org/account](https://explore.openaq.org/account):
+Create a `.env` file in the root directory and insert your free OpenAQ v3 key from [explore.openaq.org/account](https://explore.openaq.org/account):
 ```bash
-cp .env.example .env
-```
-Edit `.env`:
-```env
-OPENAQ_API_KEY=your_actual_openaq_api_key
+cat << 'EOF' > .env
+OPENAQ_API_KEY=your_openaq_v3_api_key_here
+EOF
 ```
 > **Security Note:** `.env` and all generated `*.png` chart outputs are excluded via `.gitignore` so secrets and local images are never pushed to GitHub. Running the notebook regenerates all figures automatically.
 
@@ -50,5 +48,4 @@ OPENAQ_API_KEY=your_actual_openaq_api_key
 * `cleaned_air_quality.csv` & `cleaned_weather.csv` — Cleaned hourly $\text{PM}_{2.5}/\text{PM}_{10}$ and meteorological series aligned to `Asia/Kathmandu` (`UTC+5:45`).
 * `kathmandu_integrated_air_quality_weather.csv` — Merged hourly dataset (`22,536` rows).
 * `data_audit_report.md` & `documentation/` — Data quality audit notes, cleaning decisions, and project brief documentation.
-* `phase10_charts.py` — Standalone chart generation script.
-* `references.txt` — Regulatory benchmarks (WHO 2021 AQG, Nepal NAAQS) and data source citations.
+* `requirements.txt` — Python package dependencies.
